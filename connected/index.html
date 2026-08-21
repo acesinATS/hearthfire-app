@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connected — Hearthfire Holdings QuickBooks Online Integration</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         max-width: 720px; margin: 3rem auto; padding: 0 1.25rem; color: #1a1a1a; line-height: 1.6; }
+  h1 { font-size: 1.75rem; }
+  a { color: #b5651d; }
+  ul { padding-left: 1.2rem; }
+  ol { padding-left: 1.2rem; }
+  .url { background: #f5f2ee; border: 1px solid #e2dbd2; border-radius: 4px;
+         padding: 0.75rem 0.9rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+         font-size: 0.8rem; word-break: break-all; margin: 1rem 0; }
+  button { background: #b5651d; color: #fff; border: 0; border-radius: 4px;
+           padding: 0.6rem 1.1rem; font-size: 0.95rem; cursor: pointer; }
+  .muted { color: #6b6b6b; font-size: 0.9rem; }
+  .warn { color: #9a3412; }
+</style>
+</head>
+<body>
+
+<h1>QuickBooks company connected</h1>
+
+<p id="status">Checking the authorization returned by Intuit&hellip;</p>
+
+<p><strong>One last step.</strong> Copy the link below and send it to
+<a href="mailto:andres@hfireholdings.com">andres@hfireholdings.com</a>. It contains a
+one-time authorization code that expires within minutes, so please send it now.</p>
+
+<div class="url" id="url"></div>
+<p><button onclick="copyUrl()">Copy link</button> <span class="muted" id="copied"></span></p>
+
+<p class="muted" id="detail"></p>
+
+<p class="muted">This page stores nothing and sends nothing. Hearthfire Holdings exchanges
+the authorization code for access tokens on its own systems. No further action is needed
+once you have sent the link. Access is read-only and can be revoked at any time from
+QuickBooks under <em>Settings &rarr; Apps</em>; see
+<a href="../disconnect/">Disconnecting</a>.</p>
+
+<p class="muted"><a href="../privacy/">Privacy Policy</a> &middot;
+<a href="../eula/">End-User License Agreement</a> &middot;
+<a href="../">Home</a></p>
+
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get('code');
+  var realm = params.get('realmId');
+  document.getElementById('url').textContent = window.location.href;
+
+  if (code) {
+    document.getElementById('status').innerHTML =
+      'Intuit has authorized the connection for QuickBooks company <strong>'
+      + (realm ? realm : '(company id not provided)') + '</strong>.';
+    document.getElementById('detail').textContent =
+      'Company ID (realmId): ' + (realm || 'not provided');
+  } else {
+    document.getElementById('status').innerHTML =
+      '<span class="warn">No authorization code was found in this link,</span> so the '
+      + 'connection may not have completed. Please contact Hearthfire Holdings for a new link.';
+  }
+
+  function copyUrl() {
+    navigator.clipboard.writeText(window.location.href).then(function () {
+      document.getElementById('copied').textContent = 'copied';
+    }, function () {
+      document.getElementById('copied').textContent = 'copy failed — select the text above';
+    });
+  }
+</script>
+
+</body>
+</html>
